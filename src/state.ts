@@ -58,8 +58,13 @@ export class State {
     return nodes;
   }
 
-  at({ x, y }: Coord.Coord): Node.AnyNode | undefined {
-    return this.nodes[x]?.[y];
+  at({ x, y }: Coord.Coord): Node.AnyNode | undefined;
+  at(name: string): Node.AnyNode | undefined;
+  at(props: Coord.Coord | string): Node.AnyNode | undefined {
+    if (typeof props === "string") {
+      return this.allNodes().find((node) => node.name === props);
+    }
+    return this.nodes[props.x]?.[props.y];
   }
 
   neighbors(coord: Coord.Coord, dist = 1): Node.AnyNode[] {
@@ -90,7 +95,7 @@ export class State {
     logger.debug(this.repr("q"));
   }
 
-  flip(result: "win" | "loss", baseQ?: number) {
+  flip(result: Exclude<Node.Trigger, "flip" | "trigger">, baseQ?: number) {
     this.reset();
     this.q = baseQ ?? 100;
     this.lastFlip = result;

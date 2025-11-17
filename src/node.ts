@@ -3,7 +3,7 @@ import type * as State from "./state";
 
 export const Trigger = {
   Win: "win",
-  Lose: "lose",
+  Loss: "loss",
   Flip: "flip",
   Trigger: "trigger",
 } as const;
