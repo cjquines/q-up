@@ -9,8 +9,8 @@ export const Trigger = {
 } as const;
 export type Trigger = (typeof Trigger)[keyof typeof Trigger];
 
-export type Info<T> = {
-  name: string;
+export type Info<T, K extends string = string> = {
+  name: K;
   initState: T;
   maxAVS: number;
   trigger: Trigger;
@@ -22,20 +22,21 @@ export type Info<T> = {
   glass: boolean;
 };
 // eslint-disable-next-line
-export type AnyInfo = Info<any>;
+export type AnyInfo<K extends string = string> = Info<any, K>;
 
-export function make<T>(
-  name: string,
-  props: Partial<Omit<Info<T>, "name">> & Required<Pick<Info<T>, "initState">>,
-): Info<T>;
-export function make(
-  name: string,
+export function make<T, const K extends string>(
+  name: K,
+  props: Partial<Omit<Info<T, K>, "name">> &
+    Required<Pick<Info<T, K>, "initState">>,
+): Info<T, K>;
+export function make<const K extends string>(
+  name: K,
   props: Partial<Omit<Info<void>, "name" | "initState">>,
-): Info<void>;
-export function make<T>(
-  name: string,
+): Info<void, K>;
+export function make<T, const K extends string>(
+  name: K,
   props: Partial<Omit<Info<T>, "name">>,
-): Info<T> {
+): Info<T, K> {
   return {
     name,
     maxAVS: 0,
@@ -45,13 +46,13 @@ export function make<T>(
     fixed: -1,
     glass: false,
     ...props,
-  } as Info<T>;
+  } as Info<T, K>;
 }
 
-export type Node<T> = Info<T> &
+export type Node<T, K extends string = string> = Info<T, K> &
   Coord.Coord & {
     state: T;
     avs: number;
   };
 // eslint-disable-next-line
-export type AnyNode = Node<any>;
+export type AnyNode<K extends string = string> = Node<any, K>;
